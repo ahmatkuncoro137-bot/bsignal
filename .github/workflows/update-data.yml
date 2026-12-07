@@ -1,0 +1,32 @@
+name: Update data B Signal
+# Salinan data cadangan (Yahoo / Google News / Forex Factory) ke branch "data".
+# Aplikasi membacanya dari raw.githubusercontent.com HANYA bila sumber live gagal (diberi label "tertunda").
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: bsignal-data
+  cancel-in-progress: true
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ambil data
+        run: python3 tools/fetch_data.py out
+      - name: Simpan ke branch data (selalu 1 commit, repo tidak membengkak)
+        run: |
+          cd out
+          git init -q -b data
+          git config user.name "bsignal-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "data $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data:data
