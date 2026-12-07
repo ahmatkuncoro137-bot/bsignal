@@ -1,6 +1,6 @@
 /* B Signal service worker — hanya menyimpan file aplikasi (shell) untuk offline.
    Data harga, berita & kalender TIDAK pernah di-cache: selalu diambil live. */
-const CACHE = "bsignal-shell-v2";
+const CACHE = "bsignal-shell-v4";
 const SHELL = ["./", "./index.html", "./manifest.json", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-96.png", "./icons/logo-512.jpg", "./icons/icon-180.png",
   "./assets/hero.webp", "./assets/robot.webp", "./assets/trophy.webp", "./assets/wreath-crown.webp", "./assets/wreath.webp", "./assets/crown.webp",
   "./assets/ic-news.webp", "./assets/ic-signal.webp", "./assets/ic-compass.webp", "./assets/ic-bank.webp", "./assets/ic-mosque.webp", "./assets/ic-calendar.webp", "./assets/ic-robot.webp", "./assets/ic-calc.webp", "./assets/ic-star.webp",
